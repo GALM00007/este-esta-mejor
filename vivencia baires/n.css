@@ -1,0 +1,521 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    font-size: 16px;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+body {
+    color: #000000;
+    font-family: "Arial", sans-serif;
+    background-image: url("imagenes vb/emp.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    height: 100vh;
+}
+.imagenes, .nos, .socios, .serv, .clientes {
+    background-color: rgba(255, 255, 255, 0.8); 
+    padding-top: 3%;
+    padding-bottom: 3%;	
+    border-radius: 20px;
+    margin: 13%;
+    max-width: 1500px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+#viv {
+    color: #125C81;
+    font-size: 45px;
+}
+#bai {
+    color: #E96736;
+    font-size: 45px;
+}
+
+.logo {
+    float: left;
+    width: 40%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    color: #ffffff;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.en {
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding:  2%;
+    height: 100px;
+    background: #125C81;
+}
+.varra {
+    float: right;
+    padding: 0;
+    margin: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.varra li {
+    list-style: none;
+}
+.varra a {
+    display: block;
+    text-transform: uppercase;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+ }
+.varra a:hover {
+    background: #E96736;
+    border-radius: 30px;
+}
+
+.capa {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    top: 0;
+    left: 0;
+}
+#tog {
+    display: none;
+  }
+  .conten-menu {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.5);
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    transition: all 500ms ease;
+    opacity: 0;
+    visibility: hidden;
+  }
+  #tog:checked ~ .conten-menu {
+    opacity: 1;
+    visibility: visible;
+  }
+  .cont-menu {
+    width: 100%;
+    max-width: 250px;
+    background-color: #125C81;
+    height: 100vh;
+    position: relative;
+    transition: all 500ms ease;
+    transform: translateX(-100%);
+  }
+  #tog:checked ~ .conten-menu .cont-menu {
+    transform: translateX(0%);
+  }
+  .cont-menu nav {
+    transform: translateY(15%);
+  }
+  .cont-menu nav a {
+    display: block;
+    text-decoration: none;
+    padding: 20px;
+    color: #c7c7c7;
+    border-left: 5px solid transparent;
+    transition: all 400ms ease;
+  }
+  .cont-menu nav a:hover {
+    border-left: 5px solid #c7c7c7;
+    background: #1f1f1f;
+  }
+  .cont-menu label {
+    position: absolute;
+    right: 5px;
+    top: 10px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+#tog {
+    position: absolute;
+    top: -100px;
+}
+.icon-vara {
+    display: none;
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.icon-vara .linea {
+    width: 30px;
+    height: 3px;
+    background-color:#ffffff;
+    margin: 5px;
+    border-radius: 5px;
+    transition: all 0.5s ease-in-out;
+}
+
+#inicio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100%;
+    color: #ffffff;    
+    text-align: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+#inicio p {
+    background-color: #125c81be;
+    padding: 10px;
+    border-radius: 20px;
+    margin: 0 15%;
+}
+
+.imagenes img {
+    width: 20%;
+    height: 50vh;
+    border-radius: 20px;
+    margin: 4%;
+    padding: 5px;
+    align-items: center;
+}
+.imagenes {
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+    justify-content: center;
+    text-align: center;
+}
+.imagenes video {
+    width: 30%;
+    height: auto;
+}
+
+.nos {
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    text-align: left;
+    margin-top: 5%;
+}
+.nos h2 {
+    text-align: center; 
+    margin-bottom: 20px; 
+    width: 100%; 
+    font-size: 40px;
+}
+.nosc {
+    width: 70%;
+
+    display: flex;
+    justify-content: center;
+    justify-content: space-around;
+    align-items: center; 
+    flex-wrap: nowrap; 
+    box-sizing: content-box;
+}
+.nos img {
+    display: flex;
+    justify-self: center;
+    height: 70%;
+    width: 30%;
+}
+.nosc p {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    text-align: center;
+    height: 31%;
+    width: 45%;
+}
+.nos img {
+    width: 45vh;
+    height: auto;
+    margin-right: 20%; 
+    border-radius: 20px;
+}
+
+.socios h2 {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 20px;
+    font-size: 40px;
+}
+.socios {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.socios nav {
+    display: flex;
+    justify-content: center;
+    width: 80%;
+}
+.socios a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2%;    
+    margin: 3% 3% 0% 3%;
+    background-color: #125C81;
+    border-radius: 10px;
+}
+
+.serv {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.serv h2 {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 2%;
+    font-size: 40px;
+}
+.serv h3 {
+    border: 3px solid #E96736;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px 0;
+    color: #000000;
+    text-align: center;
+}
+.serv div {
+    border: 4px solid #E96736;
+    border-radius: 10px;
+    color: #000000;
+    padding: 2%;
+    margin: 0 20px;
+    margin-bottom: 2%;
+    text-align: center;
+}
+.serv img {
+    display: block;
+    margin: 0 auto;
+    padding: 2%;
+    width: 65%;
+    height: auto;
+    border-radius: 50px;
+}
+
+.clie {
+    display: flex;
+    width: 100%;
+    height: 25vh;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}  
+.clie img {
+    padding: 3%;
+    justify-content: space-between;
+    object-fit: cover;
+    scroll-snap-align: center;
+}
+.clientes h2{
+    text-align: center;
+    font-size: 40px;
+}
+
+.conten {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+}
+footer {
+    background-color: #125C81;
+    padding: 70px 0;
+    color: #ffffff;
+}
+.form h4 {
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-size: 15px;
+}
+.form a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    margin-bottom: 7px;
+    font-size: 17px;
+}
+.form a:hover {
+    color: #E96736;
+}
+.form img {
+    width: 20px;
+    height: auto;
+}
+.comentario {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.comentario input {
+    padding: 13px 15px;
+    font-size: 16px;
+    background-color: #ffffff;
+    color: #757575;
+    border-radius: 20px 0 0 20px;
+    outline: none;
+    width: 250px;
+    border: 0;
+}
+.comentario input::placeholder {
+    color: #757575;
+}
+.comentario button {
+    padding: 13px 15px;
+    font-size: 16px;
+    background-color: #E96736;
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 0 20px 20px 0;
+    border: none;
+}
+
+
+@media screen and (max-width: 768px) {
+    * {
+        margin: 0;
+        padding: 0;
+    }
+    body {
+        font-size: 14px;
+        padding: 2%;
+        margin: -6%;
+    }
+
+    .logo {
+        float: none;
+        width: auto;
+        justify-content: center;
+    }
+    .varra {
+        float: none;
+        position: fixed;
+        z-index: 9;
+        left: 0;
+        right: 0;
+        top: 100px;
+        bottom: 100%;
+        width: auto;
+        height: auto;
+        flex-direction: column;
+        justify-content: space-evenly;
+        background-color: #000000;
+        overflow: hidden;
+        transition: all 0.5s ease-in-out;
+    }
+    .varra a {
+        font-size: 20px;
+    }
+    .en:checked ~ .varra {
+        bottom: 0;
+    }
+    .icon-vara {
+        display: block;
+    }
+
+
+    header#inicio {
+        padding: 20px;
+        margin-top: 5%;
+    }
+
+    .imagenes img {
+        width: 90%; /* Ajusta el ancho de las imágenes al 90% del contenedor */
+        height: 15%; /* Mantiene la proporción */
+        margin: 10px auto; /* Centra las imágenes y agrega espacio entre ellas */
+    }
+
+    .nosc {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+    }
+    .nosc img {
+        width: 90%;
+        height: auto;
+        margin: 0;
+        margin-bottom: 4%;
+    }
+    .nosc p {
+        margin: 0;
+        text-align: center;
+        width: 130%; 
+        margin-bottom: 5%;
+    }
+
+    .socios nav {
+        flex-direction: column;
+        align-items: center;
+    }
+    .socios a {
+        width: 100%;
+        margin: 5px 0; 
+        padding: 10px; 
+    }
+
+    .clientes .clie {
+        width: auto;
+        height: 15vh;
+    }
+
+    footer {
+        padding: 20px; /* Reduce el espacio interno del pie de página */
+        margin: 0;
+        justify-content: center;
+    }
+    footer .form h4 {
+        text-align: center;
+        font-size: 14px; /* Reduce el tamaño del texto */
+    }
+    footer .form a {
+        font-size: 12px;
+        margin: 4%;
+    }
+    footer .form img {
+        width: 18px; /* Reduce el tamaño de los íconos */
+    }
+    .guia {
+        display: none;
+    }
+    .comentario {
+        display: flex;
+        align-items: left;
+        margin: 0 auto; /* Centra el formulario en la página */
+        flex-direction: column;
+        width: 75%; 
+    }
+    .comentario input {
+        width: 100%; /* Ajusta el ancho del campo de entrada */
+        border-radius: 20px; /* Cambia el diseño del borde */
+        margin-bottom: 10px; /* Agrega espacio entre el campo de entrada y el botón */
+    }
+    .comentario button {
+        width: 100%; /* Ajusta el botón al ancho completo */
+        border-radius: 20px; /* Cambia el diseño del borde */
+    }
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCraft — Desarrollo Web</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --text: #e0e3e8;
+      --accent: #00c6ff;
+      --muted: #a0a8b8;
+      --card: #1a1d24;
+      --border: #2a2f3a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {scroll-behavior: smooth;}
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-top: 64px;
+      overflow-x: hidden;
+
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; border-radius: 12px; }
+
+    .img-animate {
+      width: 100%;
+      height: 35vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar fija */
+    .nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15,17,21,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+
+    }
+    .nav__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    .nav__links {
+      display: flex;
+      gap: 20px;
+    }
+
+    /* Menú móvil */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+    }
+    .drawer {
+      display: none;
+      position: fixed;
+      top: 64px;
+      right: 0;
+      width: 60%;
+      height: 100%;
+      background: #121418;
+      padding: 24px;
+      z-index: 99;
+    }
+    .drawer a {
+      display: block;
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+
+    /* Animaciones */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section {
+      padding: 64px 0;
+      animation: fadeInUp 1s ease;
+    }
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .section p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .img-animate {
+      animation: fadeInUp 1s ease;
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    .img-animate:hover {
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 768px) {
+      .nav__links {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+        footer{
+      border-top:1px solid var(--border); background:#0e1118;
+      padding:40px 0; color:var(--muted);
+    }
+    .foot{
+      display:grid; grid-template-columns:2fr 1fr 1fr; gap:28px;
+    }
+    .foot h4{ color:var(--text); margin:0 0 .6em }
+    .foot a{ color:var(--muted) }
+    .foot a:hover{ color:var(--text) }
+    .input, .btn{
+      padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#0b0e15; color:var(--text)
+    }
+    .btn{ background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#0b0d12; border:0; font-weight:700; cursor:pointer }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <div><a href="codecraft.html" ><strong>CodeCraft</strong></href></div>
+      <div class="nav__links">
+        <a href="#servicio">Servicio</a>
+        <a href="#tecnologia">Tecnología</a>
+        <a href="#experiencia">Experiencia</a>
+      </div>
+      <div class="hamburger" onclick="document.querySelector('.drawer').style.display='block'">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+  <div class="drawer">
+    <a href="#servicio">Servicio</a>
+    <a href="#tecnologia">Tecnología</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#" onclick="document.querySelector('.drawer').style.display='none'">Cerrar</a>
+  </div>
+
+  <!-- Sección: Servicio -->
+  <section id="servicio" class="container section">
+    <h2>Desarrollo Web Profesional</h2>
+    <div class="grid">
+      <div>
+        <p>En CodeCraft, el desarrollo web es una fusión entre diseño, funcionalidad y estrategia. Creamos sitios que no solo se ven bien, sino que funcionan de forma impecable. Cada proyecto está pensado para atraer, retener y convertir visitantes en clientes.</p>
+        <p>Desde estructuras ligeras hasta interfaces interactivas, cada línea de código está optimizada para velocidad, accesibilidad y escalabilidad. Nuestro enfoque modular permite que tu sitio evolucione junto a tu negocio.</p>
+      </div>
+      <div>
+        <img class="img-animate" src="img/dwp.png" alt="Diseño web moderno" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección: Tecnología -->
+  <section id="tecnologia" class="container section">
+    <h2>Tecnología de Vanguardia</h2>
+    <div class="grid">
+      <div>
+        <img class="img-animate" src="img/tv.jpg" alt="Código y frameworks" />
+      </div>
+      <div>
+        <p>Utilizamos tecnologías modernas como HTML5, CSS3, JavaScript, y frameworks como React, Vue y Tailwind para construir experiencias fluidas y responsivas. Cada componente está diseñado para ser reutilizable, accesible y eficiente.</p>
+        <p>Además, integramos buenas prácticas de SEO técnico, seguridad web y compatibilidad multiplataforma para que tu sitio esté preparado para cualquier desafío digital.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección: Experiencia -->
+  <section id="experiencia" class="container section">
+    <h2>Experiencia Centrada en el Usuario</h2>
+    <div class="grid">
+      <div>
+        <p>La experiencia del usuario es el núcleo de nuestro proceso. Diseñamos interfaces intuitivas, rápidas y atractivas que guían al visitante sin fricción. Cada animación, cada transición, cada interacción está pensada para generar confianza y fluidez.</p>
+        <p>Ya sea una landing page, una tienda online o una plataforma personalizada, nuestro objetivo es que el usuario disfrute cada clic y que el sitio cumpla su propósito comercial.</p>
+      </div>
+      <div>
+        <img class="img-animate" src="img/serv1.3.jpg" alt="Experiencia de usuario" />
+      </div>
+    </div>
+  </section>
+  <footer id="contacto">
+    <div class="container foot">
+      <div>
+        <h4>Guía del sitio</h4>
+        <nav aria-label="Guía del sitio">
+          <a href="#inicio">Inicio</a><br/>
+          <a href="#sobre">Sobre</a><br/>
+          <a href="#servicios">Servicios</a><br/>
+          <a href="#galeria">proyectos</a><br/>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+      <div>
+        <h4>Contactos</h4>
+        <p>Email: <a href="mailto:hola@empresa-x.com">ceo@CODECRAFT.com</a></p>
+        <p>Tel: <a href="tel:+5491100000000">+54 9 11 5600 0380</a></p>
+        <p>Buenos Aires, ARGENTINA</p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:18px; font-size:.9rem">© 2025 CODECRAFT. Todos los derechos reservados.</div>
+  </footer>
+</body>
+</html>

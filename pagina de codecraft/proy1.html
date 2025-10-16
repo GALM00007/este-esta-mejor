@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Cocina de la Abuela</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Fredoka One', cursive;
+      background: url('img/fondo web de la abuela.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #5c3b1e;
+      overflow-x: hidden;
+    }
+    header {
+      padding: 4rem 1rem;
+      background-color: rgba(255, 230, 200, 0.9);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease-out;
+      text-align: center;
+    }
+    header .volver {
+      position: absolute;
+      top: 12px;
+      left: 20px;
+      font-size: 4vh;
+      
+    }
+    .cta-button { text-decoration:none; }
+    .volver a { text-decoration:none; color: #5c3b1e;}
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 0.5rem;
+      animation: bounce 1.2s infinite alternate;
+    }
+    p.subtitle {
+      font-size: 1.5rem;
+      margin-top: 0;
+    }
+    section {
+      padding: 3rem 1rem;
+      max-width: 900px;
+      margin: auto;
+      background-color: rgba(255, 248, 230, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      margin-top: 5vh;
+      margin-bottom: 5vh;
+      animation: slideUp 1.2s ease-out;
+    }
+    .promo-image {
+      width: 220px;
+      height: 220px;
+      background-image: url('https://i.imgur.com/9g3ZQvN.png');
+      background-size: cover;
+      margin: 2rem auto;
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      animation: spin 10s linear infinite;
+    }
+    .cta-button {
+      display: block;
+      width: max-content;
+      margin: 2rem auto;
+      padding: 1rem 2rem;
+      font-size: 1.3rem;
+      background-color: #d88c4a;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: transform 0.3s ease; background-color: 0.3s ease;
+      text-align: center;
+    }
+    .cta-button:hover {
+      background-color: #a85f2a;
+      transform: scale(1.1);
+    }
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .feature {
+      width: 250px;
+      background-color: #fff3dc;
+      border: 2px dashed #d88c4a;
+      border-radius: 15px;
+      padding: 1rem;
+      transition: transform 0.3s ease;
+    }
+    .feature:hover {
+      transform: rotate(-2deg) scale(1.05);
+      background-color: #ffe2c4;
+    }
+    footer {
+      padding: 2rem;
+      background-color: rgba(255, 230, 200, 0.9);
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    /* Animaciones */
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <div class="volver"><a href="codecraft.html"> volver </a></div>
+    <h1>🍪 La Cocina de la Abuela</h1>
+    <p class="subtitle">¡Haz clic, hornea y mejora tu cocina mágica!</p>
+  </header>
+
+  <section>
+    <div class="promo-image"></div>
+    <h2>¿De qué trata el juego?</h2>
+    <p>
+      En <strong>La Cocina de la Abuela</strong> te embarcás en una aventura clicker donde cada clic en una galleta 
+      te acerca a convertirte en el maestro repostero definitivo. ¡Comenzás con una simple galletita y terminás 
+      con una cocina encantada llena de mejoras, magia y abuelas turbo!
+    </p>
+    <p>
+      Ideal para jugadores casuales, amantes del pixel art y fanáticos de los juegos clicker. 
+      ¡Cada clic te acerca a la gloria repostera!
+    </p>
+
+    <div class="features">
+      <div class="feature">🖐 <strong>Manos extra</strong><br>¡Multiplicá tus clics!</div>
+      <div class="feature">👵 <strong>Abuela turbo</strong><br>¡Cocina sin parar!</div>
+      <div class="feature">🔥 <strong>Horno mágico</strong><br>¡Galletas infinitas!</div>
+      <div class="feature">🎵 <strong>Sonido retro</strong><br>¡Ambiente pixelado!</div>
+      <div class="feature">🎨 <strong>Estilo único</strong><br>¡Arte y animaciones deliciosas!</div>
+    </div>
+
+    <a href="juego.html" class="cta-button">🎮 Jugar Ahora</a>
+  </section>
+
+  <footer>
+    <p>© 2025 La Cocina de la Abuela. Hecho con amor, azúcar y magia pixelada.</p>
+  </footer>
+</body>
+</html>

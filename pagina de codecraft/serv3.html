@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCraft — Optimización & Seguridad</title>
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --text: #e0e3e8;
+      --accent: #00ffd5;
+      --muted: #a0a8b8;
+      --card: #161a22;
+      --border: #2a2f3a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {scroll-behavior: smooth;}
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-top: 64px;
+
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; border-radius: 12px; }
+    .img-animate {
+      width: 100%;
+      height: 35vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar fija */
+    .nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(11,13,17,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .nav__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+      padding: 0 24px;
+    }
+    .nav__links {
+      display: flex;
+      gap: 20px;
+    }
+
+    /* Menú móvil */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+    }
+    .drawer {
+      display: none;
+      position: fixed;
+      top: 64px;
+      right: 0;
+      width: 60%;
+      height: 100%;
+      background: #121418;
+      padding: 24px;
+      z-index: 99;
+    }
+    .drawer a {
+      display: block;
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
+
+    /* Secciones */
+    .section {
+      padding: 64px 0;
+      animation: fadeIn 1s ease;
+    }
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 24px;
+      text-align: center;
+      color: var(--accent);
+    }
+    .section p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .img-animate {
+      animation: fadeIn 1s ease;
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    .img-animate:hover {
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .nav__links {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+        footer{
+      border-top:1px solid var(--border); background:#0e1118;
+      padding:40px 0; color:var(--muted);
+    }
+    .foot{
+      display:grid; grid-template-columns:2fr 1fr 1fr; gap:28px;
+    }
+    .foot h4{ color:var(--text); margin:0 0 .6em }
+    .foot a{ color:var(--muted) }
+    .foot a:hover{ color:var(--text) }
+    .input, .btn{
+      padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:#0b0e15; color:var(--text)
+    }
+    .btn{ background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#0b0d12; border:0; font-weight:700; cursor:pointer }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <div><a href="codecraft.html" ><strong>CodeCraft</strong></href></div>
+      <div class="nav__links">
+        <a href="#optimizacion">Optimización</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#rendimiento">Rendimiento</a>
+      </div>
+      <div class="hamburger" onclick="document.querySelector('.drawer').style.display='block'">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+  <div class="drawer">
+    <a href="#optimizacion">Optimización</a>
+    <a href="#seguridad">Seguridad</a>
+    <a href="#rendimiento">Rendimiento</a>
+    <a href="#" onclick="document.querySelector('.drawer').style.display='none'">Cerrar</a>
+  </div>
+
+  <!-- Optimización -->
+  <section id="optimizacion" class="container section">
+    <h2>Optimización Web</h2>
+    <div class="grid">
+      <div>
+        <p>La velocidad importa. En CodeCraft analizamos cada línea de tu sitio para eliminar cuellos de botella, reducir tiempos de carga y mejorar la experiencia del usuario. Desde compresión de recursos hasta lazy loading, cada técnica está pensada para acelerar sin perder calidad.</p>
+        <p>Un sitio optimizado no solo se siente más ágil, también mejora el posicionamiento en buscadores y reduce el abandono de usuarios. Rendimiento es conversión.</p>
+      </div>
+      <div>
+        <img class="img-animate" src="img/optimizacion.jpg" alt="Optimización web" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Seguridad -->
+  <section id="seguridad" class="container section">
+    <h2>Seguridad Digital</h2>
+    <div class="grid">
+      <div>
+        <img class="img-animate" src="img/sg.webp" alt="Seguridad web" />
+      </div>
+      <div>
+        <p>Protegemos tu sitio contra amenazas comunes como inyecciones, ataques XSS, y accesos no autorizados. Implementamos protocolos HTTPS, validación de formularios, y políticas de seguridad estrictas para blindar tu presencia digital.</p>
+        <p>La confianza del usuario comienza con la seguridad. En CodeCraft, cada proyecto incluye auditoría técnica y monitoreo activo para prevenir vulnerabilidades antes de que ocurran.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rendimiento -->
+  <section id="rendimiento" class="container section">
+    <h2>Rendimiento Sostenible</h2>
+    <div class="grid">
+      <div>
+        <p>Un sitio rápido no es suficiente si no se mantiene. Por eso, en CodeCraft diseñamos arquitecturas escalables que soportan tráfico creciente sin perder estabilidad. Usamos caché inteligente, CDN, y análisis de métricas para mantener tu sitio en su mejor versión.</p>
+        <p>La optimización y la seguridad no son tareas únicas: son procesos continuos. Te acompañamos en cada etapa para que tu sitio evolucione con tu negocio.</p>
+      </div>
+      <div>
+        <img class="img-animate" src="img/rs.avif" alt="Rendimiento web" />
+      </div>
+    </div>
+  </section>
+  <footer id="contacto">
+    <div class="container foot">
+      <div>
+        <h4>Guía del sitio</h4>
+        <nav aria-label="Guía del sitio">
+          <a href="#inicio">Inicio</a><br/>
+          <a href="#sobre">Sobre</a><br/>
+          <a href="#servicios">Servicios</a><br/>
+          <a href="#galeria">proyectos</a><br/>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+      <div>
+        <h4>Contactos</h4>
+        <p>Email: <a href="mailto:hola@empresa-x.com">ceo@CODECRAFT.com</a></p>
+        <p>Tel: <a href="tel:+5491100000000">+54 9 11 5600 0380</a></p>
+        <p>Buenos Aires, ARGENTINA</p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:18px; font-size:.9rem">© 2025 CODECRAFT. Todos los derechos reservados.</div>
+  </footer>
+</body>
+</html>
